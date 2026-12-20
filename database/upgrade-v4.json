@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "lich_hen": {
+      "ma_nhom_dat": "`ma_nhom_dat` char(36) DEFAULT NULL"
+    }
+  },
+  "tables": {},
+  "foreign_keys": {},
+  "checks": {},
+  "indexes": {
+    "lich_hen": {
+      "idx_booking_group": "KEY `idx_booking_group` (`ma_nhom_dat`,`bat_dau_at`)"
+    }
+  }
+}

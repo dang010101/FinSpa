@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none">
+  <title>FinSpa — Biểu tượng chữ F và chiếc lá</title>
+  <rect x="4" y="4" width="64" height="64" rx="21" fill="#284b3c"/>
+  <path d="M26 51V24h20M26 37h14" stroke="#f8f8f3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 32c0-8 5-13 14-14-1 9-6 14-14 14Z" fill="#b6c7a2"/>
+  <path d="m44 31 9-9" stroke="#284b3c" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M39 48c6 3 11 3 17-1" stroke="#c4a879" stroke-width="2" stroke-linecap="round"/>
+</svg>

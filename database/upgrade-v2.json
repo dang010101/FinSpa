@@ -1,0 +1,58 @@
+{
+  "tables": {
+    "chi_tiet_phieu_nhap": "CREATE TABLE `chi_tiet_phieu_nhap` (\n  `ma_chi_tiet_phieu_nhap` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `ma_phieu_nhap` bigint unsigned NOT NULL,\n  `ma_san_pham` bigint unsigned NOT NULL,\n  `so_luong` int unsigned NOT NULL,\n  `gia_nhap` decimal(15,0) NOT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`ma_chi_tiet_phieu_nhap`),\n  UNIQUE KEY `chi_tiet_phieu_nhap_ma_phieu_nhap_ma_san_pham_unique` (`ma_phieu_nhap`,`ma_san_pham`),\n  KEY `chi_tiet_phieu_nhap_ma_san_pham_foreign` (`ma_san_pham`),\n  CONSTRAINT `chi_tiet_phieu_nhap_ma_phieu_nhap_foreign` FOREIGN KEY (`ma_phieu_nhap`) REFERENCES `phieu_nhap` (`ma_phieu_nhap`) ON DELETE RESTRICT,\n  CONSTRAINT `chi_tiet_phieu_nhap_ma_san_pham_foreign` FOREIGN KEY (`ma_san_pham`) REFERENCES `san_pham` (`ma_san_pham`) ON DELETE RESTRICT,\n  CONSTRAINT `chk_receipt_line` CHECK (((`so_luong` > 0) and (`so_luong` <= 2147483647) and (`gia_nhap` >= 0)))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "gioi_han_yeu_cau": "CREATE TABLE `gioi_han_yeu_cau` (\n  `khoa` char(64) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `lan_cuoi_at` datetime(6) DEFAULT NULL,\n  `cua_so_at` datetime(6) DEFAULT NULL,\n  `so_lan` int unsigned NOT NULL DEFAULT '0',\n  `chan_den_at` datetime(6) DEFAULT NULL,\n  PRIMARY KEY (`khoa`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "lich_su_lien_he": "CREATE TABLE `lich_su_lien_he` (\n  `ma_lien_he` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `ma_lich_hen` bigint unsigned NOT NULL,\n  `ma_nhan_vien` bigint unsigned NOT NULL,\n  `ket_qua` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `ghi_chu` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`ma_lien_he`),\n  KEY `lich_su_lien_he_ma_nhan_vien_foreign` (`ma_nhan_vien`),\n  KEY `lich_su_lien_he_ma_lich_hen_created_at_index` (`ma_lich_hen`,`created_at`),\n  CONSTRAINT `lich_su_lien_he_ma_lich_hen_foreign` FOREIGN KEY (`ma_lich_hen`) REFERENCES `lich_hen` (`ma_lich_hen`) ON DELETE RESTRICT,\n  CONSTRAINT `lich_su_lien_he_ma_nhan_vien_foreign` FOREIGN KEY (`ma_nhan_vien`) REFERENCES `nhan_vien` (`ma_nhan_vien`) ON DELETE RESTRICT,\n  CONSTRAINT `chk_contact_result` CHECK ((`ket_qua` in (_utf8mb4'khach_xac_nhan',_utf8mb4'khong_nghe_may',_utf8mb4'khach_phu_nhan',_utf8mb4'so_sai')))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "nha_cung_cap": "CREATE TABLE `nha_cung_cap` (\n  `ma_nha_cung_cap` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `ten` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,\n  `so_dien_thoai` varchar(25) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `dia_chi` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `dang_hoat_dong` tinyint(1) NOT NULL DEFAULT '1',\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`ma_nha_cung_cap`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "phieu_nhap": "CREATE TABLE `phieu_nhap` (\n  `ma_phieu_nhap` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `ma_nha_cung_cap` bigint unsigned NOT NULL,\n  `ma_nv_lap` bigint unsigned NOT NULL,\n  `ma_nv_xac_nhan` bigint unsigned DEFAULT NULL,\n  `trang_thai` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'draft',\n  `ghi_chu` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `xac_nhan_at` datetime(6) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`ma_phieu_nhap`),\n  KEY `phieu_nhap_ma_nha_cung_cap_foreign` (`ma_nha_cung_cap`),\n  KEY `phieu_nhap_ma_nv_lap_foreign` (`ma_nv_lap`),\n  KEY `phieu_nhap_ma_nv_xac_nhan_foreign` (`ma_nv_xac_nhan`),\n  CONSTRAINT `phieu_nhap_ma_nha_cung_cap_foreign` FOREIGN KEY (`ma_nha_cung_cap`) REFERENCES `nha_cung_cap` (`ma_nha_cung_cap`) ON DELETE RESTRICT,\n  CONSTRAINT `phieu_nhap_ma_nv_lap_foreign` FOREIGN KEY (`ma_nv_lap`) REFERENCES `nhan_vien` (`ma_nhan_vien`) ON DELETE RESTRICT,\n  CONSTRAINT `phieu_nhap_ma_nv_xac_nhan_foreign` FOREIGN KEY (`ma_nv_xac_nhan`) REFERENCES `nhan_vien` (`ma_nhan_vien`) ON DELETE RESTRICT,\n  CONSTRAINT `chk_receipt_state` CHECK (((`trang_thai` in (_utf8mb4'draft',_utf8mb4'confirmed')) and ((`trang_thai` <> _utf8mb4'confirmed') or ((`xac_nhan_at` is not null) and (`ma_nv_xac_nhan` is not null)))))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "spa_mutex": "CREATE TABLE `spa_mutex` (\n  `id` int unsigned NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+  },
+  "columns": {
+    "chi_tiet_hoa_don": {
+      "don_vi_snapshot": "`don_vi_snapshot` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL"
+    },
+    "hoa_don": {
+      "ten_khuyen_mai_snapshot": "`ten_khuyen_mai_snapshot` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL",
+      "ma_khuyen_mai_snapshot": "`ma_khuyen_mai_snapshot` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL",
+      "ma_nv_yeu_cau_huy": "`ma_nv_yeu_cau_huy` bigint unsigned DEFAULT NULL",
+      "ly_do_yeu_cau_huy": "`ly_do_yeu_cau_huy` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL",
+      "yeu_cau_huy_at": "`yeu_cau_huy_at` datetime(6) DEFAULT NULL"
+    },
+    "khach_hang": {
+      "di_ung": "`di_ung` text COLLATE utf8mb4_unicode_ci",
+      "tinh_trang_da": "`tinh_trang_da` text COLLATE utf8mb4_unicode_ci",
+      "dang_hoat_dong": "`dang_hoat_dong` tinyint(1) NOT NULL DEFAULT '1'",
+      "so_lan_dat_lich_gia": "`so_lan_dat_lich_gia` int unsigned NOT NULL DEFAULT '0'",
+      "chan_online_den_at": "`chan_online_den_at` datetime(6) DEFAULT NULL"
+    },
+    "khuyen_mai": {
+      "don_toi_thieu": "`don_toi_thieu` decimal(15,0) NOT NULL DEFAULT '0'",
+      "giam_toi_da": "`giam_toi_da` decimal(15,0) DEFAULT NULL",
+      "pham_vi": "`pham_vi` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'tat_ca'",
+      "gioi_han_luot": "`gioi_han_luot` int unsigned DEFAULT NULL",
+      "so_luot_da_dung": "`so_luot_da_dung` int unsigned NOT NULL DEFAULT '0'"
+    },
+    "lich_hen": {
+      "ma_nv_xac_minh": "`ma_nv_xac_minh` bigint unsigned DEFAULT NULL",
+      "xac_minh_at": "`xac_minh_at` datetime(6) DEFAULT NULL",
+      "phi_dung_dich_vu": "`phi_dung_dich_vu` decimal(15,0) DEFAULT NULL",
+      "ma_nv_duyet_phi": "`ma_nv_duyet_phi` bigint unsigned DEFAULT NULL"
+    },
+    "san_pham": {
+      "ton_toi_thieu": "`ton_toi_thieu` int unsigned NOT NULL DEFAULT '5'"
+    }
+  },
+  "foreign_keys": {
+    "hoa_don": {
+      "hoa_don_ma_nv_yeu_cau_huy_foreign": "CONSTRAINT `hoa_don_ma_nv_yeu_cau_huy_foreign` FOREIGN KEY (`ma_nv_yeu_cau_huy`) REFERENCES `nhan_vien` (`ma_nhan_vien`) ON DELETE RESTRICT"
+    },
+    "lich_hen": {
+      "lich_hen_ma_nv_duyet_phi_foreign": "CONSTRAINT `lich_hen_ma_nv_duyet_phi_foreign` FOREIGN KEY (`ma_nv_duyet_phi`) REFERENCES `nhan_vien` (`ma_nhan_vien`) ON DELETE RESTRICT",
+      "lich_hen_ma_nv_xac_minh_foreign": "CONSTRAINT `lich_hen_ma_nv_xac_minh_foreign` FOREIGN KEY (`ma_nv_xac_minh`) REFERENCES `nhan_vien` (`ma_nhan_vien`) ON DELETE RESTRICT"
+    }
+  },
+  "checks": {
+    "khuyen_mai": "CONSTRAINT `chk_promotion_limits` CHECK (((`don_toi_thieu` >= 0) and ((`giam_toi_da` is null) or (`giam_toi_da` >= 0)) and (`pham_vi` in (_utf8mb4'tat_ca',_utf8mb4'dich_vu',_utf8mb4'san_pham')) and ((`gioi_han_luot` is null) or ((`gioi_han_luot` > 0) and (`so_luot_da_dung` <= `gioi_han_luot`)))))",
+    "bien_dong_kho": "CONSTRAINT `chk_bien_dong_kho_loai` CHECK ((`loai` in (_utf8mb4'nhap',_utf8mb4'ban',_utf8mb4'hoan_ban',_utf8mb4'dieu_chinh',_utf8mb4'hu_hong',_utf8mb4'het_han')))"
+  }
+}

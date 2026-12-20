@@ -1,0 +1,9 @@
+{
+  "columns": {},
+  "tables": {
+    "cau_hinh_lien_he": "CREATE TABLE `cau_hinh_lien_he` (\n  `id` int unsigned NOT NULL,\n  `zalo_so` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `facebook_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `ma_nv_cap_nhat` bigint unsigned DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `cau_hinh_lien_he_ma_nv_cap_nhat_foreign` (`ma_nv_cap_nhat`),\n  CONSTRAINT `cau_hinh_lien_he_ma_nv_cap_nhat_foreign` FOREIGN KEY (`ma_nv_cap_nhat`) REFERENCES `nhan_vien` (`ma_nhan_vien`) ON DELETE RESTRICT,\n  CONSTRAINT `chk_cau_hinh_lien_he_singleton` CHECK (`id` = 1)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+  },
+  "foreign_keys": {},
+  "checks": {},
+  "indexes": {}
+}

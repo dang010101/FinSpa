@@ -1,0 +1,29 @@
+{
+  "verified": true,
+  "original_tables": 24,
+  "upgraded_tables": 30,
+  "preserved_rows": 236,
+  "against_restored_preupgrade_backup": true,
+  "repeat_upgrade": true,
+  "date": "2026-11-02",
+  "php": "8.4.27",
+  "mysql": "8.4.13",
+  "source_reference": "53e186851a5da0a3375b7f6115cc4ddd7ebbb492",
+  "delivery": "arapat1412/FinSpaPHP/main",
+  "tests": {
+    "passed": 105,
+    "failed": 0,
+    "assertions": 1517
+  },
+  "concurrency_groups": 26,
+  "javascript_tests": 8,
+  "native_check": "passed",
+  "frontend_build": "passed; Bootstrap Sass deprecation warnings",
+  "wamp64_acceptance": false,
+  "fresh_schema": {
+    "install": "passed,30tables",
+    "targeted_tests": 4,
+    "assertions": 805,
+    "failed": 0
+  }
+}

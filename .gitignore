@@ -1,0 +1,12 @@
+/config/local.php
+/storage/*
+!/storage/.gitkeep
+/vendor/
+/node_modules/
+/.agent/logs/
+/public/storage/catalog/
+/.agent/
+/.commandcode/
+/.env
+/.env.*
+/scripts/setup-isolated-db.php

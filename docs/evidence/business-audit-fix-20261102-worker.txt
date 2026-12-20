@@ -1,0 +1,2 @@
+Command Code attempted from delivery repository with -m deepseek/deepseek-v4.1-flash --max-turns 30 --trust --yolo --tools-all --no-auto-update.
+Result: exit 1, Error: Insufficient credits for Command Code. No worker changes. Codex took over directly under AGENTS.md fallback.

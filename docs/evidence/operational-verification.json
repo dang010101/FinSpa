@@ -1,0 +1,17 @@
+{
+    "expiry_overlap": {
+        "exit": 0,
+        "output": "Expiry task already running; skipped."
+    },
+    "upload_copy": {
+        "exit": 0,
+        "output": "Copied 1 referenced upload images without changing source files."
+    },
+    "upload_repeat": {
+        "exit": 0,
+        "output": "Copied 0 referenced upload images without changing source files."
+    },
+    "upload_conflict_rejected": true,
+    "upload_traversal_rejected": true,
+    "source_file_still_present": true
+}

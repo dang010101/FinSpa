@@ -1,0 +1,16 @@
+✔ parseDateTimeLocal reads the local wall clock without timezone conversion (1.9879ms)
+✔ parseClock handles times and end-of-day (0.2597ms)
+✔ keeps shifts on the selected local date that contain the appointment plus buffer (1.1818ms)
+✔ rejects shifts shorter than the service duration and buffer (0.1761ms)
+✔ rejects overnight shifts as the backend requires same-day shifts (0.2247ms)
+✔ historical fallback options only keep their original slot (0.2718ms)
+✔ ignores malformed shift bounds (0.2224ms)
+✔ form integration filters before date input, clears stale selections and restores dates (1.8738ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.3011

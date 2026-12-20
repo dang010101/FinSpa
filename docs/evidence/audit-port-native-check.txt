@@ -1,0 +1,210 @@
+PASS PHP 8.4.x / 64-bit: 8.4.27
+PASS extension pdo_mysql
+PASS extension bcmath
+PASS extension fileinfo
+PASS extension mbstring
+PASS extension openssl
+PASS extension session
+PASS extension json
+PASS syntax app\Controllers\AuthController.php
+PASS syntax app\Controllers\OperationsController.php
+PASS syntax app\Controllers\PublicController.php
+PASS syntax app\Controllers\Services.php
+PASS syntax app\Policies\OperationsPolicy.php
+PASS syntax app\Services\SeedData.php
+PASS syntax app\Services\SeedService.php
+PASS syntax app\Services\Spa\AvailabilityService.php
+PASS syntax app\Services\Spa\BookingGuard.php
+PASS syntax app\Services\Spa\BookingService.php
+PASS syntax app\Services\Spa\CardService.php
+PASS syntax app\Services\Spa\CatalogService.php
+PASS syntax app\Services\Spa\CheckoutService.php
+PASS syntax app\Services\Spa\Domain.php
+PASS syntax app\Services\Spa\InventoryService.php
+PASS syntax app\Services\Spa\InvoiceVoidService.php
+PASS syntax app\Services\Spa\Money.php
+PASS syntax app\Services\Spa\ReceiptService.php
+PASS syntax app\Services\Spa\ReportService.php
+PASS syntax app\Support\Auth.php
+PASS syntax app\Support\Config.php
+PASS syntax app\Support\CopyData.php
+PASS syntax app\Support\Database.php
+PASS syntax app\Support\helpers.php
+PASS syntax app\Support\HttpException.php
+PASS syntax app\Support\Maintenance.php
+PASS syntax app\Support\Paginator.php
+PASS syntax app\Support\Random.php
+PASS syntax app\Support\RateLimiter.php
+PASS syntax app\Support\Request.php
+PASS syntax app\Support\Response.php
+PASS syntax app\Support\RoleMatrix.php
+PASS syntax app\Support\Router.php
+PASS syntax app\Support\SchemaUpgrade.php
+PASS syntax app\Support\SpaFormat.php
+PASS syntax app\Support\Time.php
+PASS syntax app\Support\Upload.php
+PASS syntax app\Support\Validator.php
+PASS syntax app\Support\View.php
+PASS syntax app\Support\ViewList.php
+PASS syntax views\admin\dashboard.php
+PASS syntax views\auth\change-password.php
+PASS syntax views\auth\login.php
+PASS syntax views\components\brand-logo.php
+PASS syntax views\components\service-card.php
+PASS syntax views\components\spa-icon.php
+PASS syntax views\components\spa-image.php
+PASS syntax views\errors\business.php
+PASS syntax views\layouts\admin.php
+PASS syntax views\layouts\guest.php
+PASS syntax views\layouts\public.php
+PASS syntax views\operations\audit.php
+PASS syntax views\operations\booking-form.php
+PASS syntax views\operations\booking.php
+PASS syntax views\operations\bookings.php
+PASS syntax views\operations\card.php
+PASS syntax views\operations\cards.php
+PASS syntax views\operations\catalog-form.php
+PASS syntax views\operations\catalog.php
+PASS syntax views\operations\customer.php
+PASS syntax views\operations\inventory.php
+PASS syntax views\operations\invoice.php
+PASS syntax views\operations\invoices.php
+PASS syntax views\operations\partials\catalog-nav.php
+PASS syntax views\operations\partials\pagination.php
+PASS syntax views\operations\public-booking-lookup.php
+PASS syntax views\operations\public-booking-success.php
+PASS syntax views\operations\public-booking.php
+PASS syntax views\operations\receipt.php
+PASS syntax views\operations\receipts.php
+PASS syntax views\operations\report.php
+PASS syntax views\public\home.php
+PASS syntax views\public\packages.php
+PASS syntax views\public\products.php
+PASS syntax views\public\services.php
+PASS syntax config\local.example.php
+PASS syntax config\routes.php
+PASS syntax bin\backup.php
+PASS syntax bin\check.php
+PASS syntax bin\demo.php
+PASS syntax bin\expire.php
+PASS syntax bin\export-copy.php
+PASS syntax bin\import-copy.php
+PASS syntax bin\import-uploads.php
+PASS syntax bin\install.php
+PASS syntax bin\parity.php
+PASS syntax bin\restore.php
+PASS syntax bin\seed.php
+PASS syntax bin\upgrade.php
+PASS syntax tests\Concurrency\run.php
+PASS syntax tests\Feature\AuditComplianceTest.php
+PASS syntax tests\Feature\BusinessRulesTest.php
+PASS syntax tests\Feature\DataCopyTest.php
+PASS syntax tests\Feature\FoundationTest.php
+PASS syntax tests\Feature\HttpParityTest.php
+PASS syntax tests\Feature\PortHttpTest.php
+PASS syntax tests\Feature\ProductImageTest.php
+PASS syntax tests\Http\public\index.php
+PASS syntax tests\Http\public\runtime.php
+PASS syntax tests\ImageRenderer.php
+PASS syntax tests\prepare-ui.php
+PASS syntax tests\run.php
+PASS syntax tests\TestCase.php
+PASS syntax tests\TestResponse.php
+PASS syntax tests\TestServices.php
+PASS syntax tests\TestStorage.php
+PASS syntax tests\UploadedFile.php
+PASS native runtime app\Controllers\AuthController.php
+PASS native runtime app\Controllers\OperationsController.php
+PASS native runtime app\Controllers\PublicController.php
+PASS native runtime app\Controllers\Services.php
+PASS native runtime app\Policies\OperationsPolicy.php
+PASS native runtime app\Services\SeedData.php
+PASS native runtime app\Services\SeedService.php
+PASS native runtime app\Services\Spa\AvailabilityService.php
+PASS native runtime app\Services\Spa\BookingGuard.php
+PASS native runtime app\Services\Spa\BookingService.php
+PASS native runtime app\Services\Spa\CardService.php
+PASS native runtime app\Services\Spa\CatalogService.php
+PASS native runtime app\Services\Spa\CheckoutService.php
+PASS native runtime app\Services\Spa\Domain.php
+PASS native runtime app\Services\Spa\InventoryService.php
+PASS native runtime app\Services\Spa\InvoiceVoidService.php
+PASS native runtime app\Services\Spa\Money.php
+PASS native runtime app\Services\Spa\ReceiptService.php
+PASS native runtime app\Services\Spa\ReportService.php
+PASS native runtime app\Support\Auth.php
+PASS native runtime app\Support\Config.php
+PASS native runtime app\Support\CopyData.php
+PASS native runtime app\Support\Database.php
+PASS native runtime app\Support\helpers.php
+PASS native runtime app\Support\HttpException.php
+PASS native runtime app\Support\Maintenance.php
+PASS native runtime app\Support\Paginator.php
+PASS native runtime app\Support\Random.php
+PASS native runtime app\Support\RateLimiter.php
+PASS native runtime app\Support\Request.php
+PASS native runtime app\Support\Response.php
+PASS native runtime app\Support\RoleMatrix.php
+PASS native runtime app\Support\Router.php
+PASS native runtime app\Support\SchemaUpgrade.php
+PASS native runtime app\Support\SpaFormat.php
+PASS native runtime app\Support\Time.php
+PASS native runtime app\Support\Upload.php
+PASS native runtime app\Support\Validator.php
+PASS native runtime app\Support\View.php
+PASS native runtime app\Support\ViewList.php
+PASS native runtime views\admin\dashboard.php
+PASS native runtime views\auth\change-password.php
+PASS native runtime views\auth\login.php
+PASS native runtime views\components\brand-logo.php
+PASS native runtime views\components\service-card.php
+PASS native runtime views\components\spa-icon.php
+PASS native runtime views\components\spa-image.php
+PASS native runtime views\errors\business.php
+PASS native runtime views\layouts\admin.php
+PASS native runtime views\layouts\guest.php
+PASS native runtime views\layouts\public.php
+PASS native runtime views\operations\audit.php
+PASS native runtime views\operations\booking-form.php
+PASS native runtime views\operations\booking.php
+PASS native runtime views\operations\bookings.php
+PASS native runtime views\operations\card.php
+PASS native runtime views\operations\cards.php
+PASS native runtime views\operations\catalog-form.php
+PASS native runtime views\operations\catalog.php
+PASS native runtime views\operations\customer.php
+PASS native runtime views\operations\inventory.php
+PASS native runtime views\operations\invoice.php
+PASS native runtime views\operations\invoices.php
+PASS native runtime views\operations\partials\catalog-nav.php
+PASS native runtime views\operations\partials\pagination.php
+PASS native runtime views\operations\public-booking-lookup.php
+PASS native runtime views\operations\public-booking-success.php
+PASS native runtime views\operations\public-booking.php
+PASS native runtime views\operations\receipt.php
+PASS native runtime views\operations\receipts.php
+PASS native runtime views\operations\report.php
+PASS native runtime views\public\home.php
+PASS native runtime views\public\packages.php
+PASS native runtime views\public\products.php
+PASS native runtime views\public\services.php
+PASS native runtime public/index.php
+PASS native runtime config/routes.php
+PASS native runtime bin\backup.php
+PASS native runtime bin\demo.php
+PASS native runtime bin\expire.php
+PASS native runtime bin\export-copy.php
+PASS native runtime bin\import-copy.php
+PASS native runtime bin\import-uploads.php
+PASS native runtime bin\install.php
+PASS native runtime bin\parity.php
+PASS native runtime bin\restore.php
+PASS native runtime bin\seed.php
+PASS native runtime bin\upgrade.php
+PASS built asset assets/app-yTFxgIM2.js
+PASS built asset assets/app-CHnWjVrM.css
+PASS MySQL 8.4.13
+PASS READ COMMITTED
+PASS UTC connection
+PASS 30 application tables
+All checks passed

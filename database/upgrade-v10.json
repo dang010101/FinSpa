@@ -1,0 +1,9 @@
+{
+  "columns": {},
+  "tables": {
+    "cau_hinh_sepay": "CREATE TABLE `cau_hinh_sepay` (\n  `id` int unsigned NOT NULL,\n  `bank_code` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `account_number` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `account_name` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `webhook_api_key` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\n  `code_prefix` varchar(12) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'FINSPA',\n  `expire_minutes` smallint unsigned NOT NULL DEFAULT '15',\n  `ma_nv_cap_nhat` bigint unsigned DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `cau_hinh_sepay_ma_nv_cap_nhat_foreign` (`ma_nv_cap_nhat`),\n  CONSTRAINT `cau_hinh_sepay_ma_nv_cap_nhat_foreign` FOREIGN KEY (`ma_nv_cap_nhat`) REFERENCES `nhan_vien` (`ma_nhan_vien`) ON DELETE RESTRICT,\n  CONSTRAINT `chk_cau_hinh_sepay_singleton` CHECK ((`id` = 1)),\n  CONSTRAINT `chk_cau_hinh_sepay_expire_minutes` CHECK (((`expire_minutes` >= 1) and (`expire_minutes` <= 120)))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+  },
+  "foreign_keys": {},
+  "checks": {},
+  "indexes": {}
+}

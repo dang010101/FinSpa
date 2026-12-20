@@ -1,0 +1,4 @@
+warning: in the working copy of 'bin/expire.php', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/specification-decisions.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'public/build/manifest.json', LF will be replaced by CRLF the next time Git touches it
+git diff --check exit=0

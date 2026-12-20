@@ -1,0 +1,5 @@
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php[0-9]?|phtml|phar|cgi|pl|exe|bat|cmd|ps1)$">
+    Require all denied
+</FilesMatch>
+RemoveHandler .php .phtml .phar

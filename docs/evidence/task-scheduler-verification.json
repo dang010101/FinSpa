@@ -1,0 +1,10 @@
+{
+  "TaskName": "FinSpa-PHPThuan-Verify-Minute-20261024",
+  "CheckedAt": "2026-10-24T13:09:49.5873741+07:00",
+  "LastRunTime": "2026-10-24T13:09:38+07:00",
+  "LastTaskResult": 0,
+  "NextRunTime": "2026-10-24T13:10:37+07:00",
+  "State": "Ready",
+  "MinuteIntervalConfigured": true,
+  "ScheduledRunObserved": true
+}

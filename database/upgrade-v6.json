@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "khuyen_mai": {
+      "hinh_anh": "`hinh_anh` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `so_luot_da_dung`"
+    }
+  },
+  "tables": {},
+  "foreign_keys": {},
+  "checks": {},
+  "indexes": {}
+}

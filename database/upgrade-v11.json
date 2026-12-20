@@ -1,0 +1,11 @@
+{
+  "columns": {},
+  "tables": {},
+  "foreign_keys": {},
+  "checks": {},
+  "indexes": {},
+  "drop_columns": {},
+  "drop_tables": [
+    "nhan_vien_dich_vu"
+  ]
+}

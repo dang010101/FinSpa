@@ -1,0 +1,4 @@
+PASS test_sec02_login_is_case_insensitive_and_forces_password_change
+PASS test_sec02_csrf_is_checked_outside_phpunit_bypass
+PASS test_http_online_service_invoice_payment_card_stock_and_void_are_integrated
+3 passed, 0 failed, 37 assertions

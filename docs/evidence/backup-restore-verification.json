@@ -1,0 +1,101 @@
+{
+    "all_24_match": true,
+    "tables": {
+        "nhan_vien": {
+            "rows": 7,
+            "sha256": "a372404a96b10cd94798791e1be0106c7a9eda977b725cbd4ac32f48ee1ba217"
+        },
+        "khach_hang": {
+            "rows": 3,
+            "sha256": "d01275881fedc49f670bc2eb45b1808ff9913ef2ccddd68ec8c375126db8191e"
+        },
+        "danh_muc_dich_vu": {
+            "rows": 3,
+            "sha256": "a76027006a397ebc754c345ea86fe134b1b67bb700e411a024f6193783e665f8"
+        },
+        "dich_vu": {
+            "rows": 8,
+            "sha256": "8336b49440adb77e813cc6a3ba7a912736b0ef6952a6b11ed5a14eb17b0eb35f"
+        },
+        "nhan_vien_dich_vu": {
+            "rows": 32,
+            "sha256": "9f9c9148a98db02ab20b552abbd147e2426f81087241115d5446d823235eb2fd"
+        },
+        "gio_hoat_dong": {
+            "rows": 7,
+            "sha256": "2664ef1f481d35a89e6078309a4b3ef57bb46ecbf9f6d6215030c655b9b178e8"
+        },
+        "ca_lam_viec": {
+            "rows": 3,
+            "sha256": "c603a2853d034cb2da2860dca9c8b2365b68fbdee9b99e84722023126464bc60"
+        },
+        "lich_lam_viec": {
+            "rows": 24,
+            "sha256": "95b2e246e05afa4635c82a6906207aa2d4b56bf926bc826b8271f75c97382012"
+        },
+        "khuyen_mai": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "lich_hen": {
+            "rows": 4,
+            "sha256": "66a56b0e328633f83a027e410199994e9a67cd7276ba2d5a3df7cbf9f3233e87"
+        },
+        "loai_the": {
+            "rows": 20,
+            "sha256": "39b49bf88f31b4733ecf1c3ed93c7c28c876945ad7bda4e6533eb0f1a35a1ded"
+        },
+        "chi_tiet_loai_the": {
+            "rows": 33,
+            "sha256": "b4f87784e41c801ab4818f55b9e279efbac1225861fda21eb3bfad8665bc6065"
+        },
+        "danh_muc_san_pham": {
+            "rows": 2,
+            "sha256": "4a8bc8852ed1e657bc44f0b951f43ae5c891799f93a5cc4cef795537c32993cb"
+        },
+        "san_pham": {
+            "rows": 6,
+            "sha256": "13129e55c52aeef630e891eb7a08469ad4964b0006c24061d8494dab68489f55"
+        },
+        "hoa_don": {
+            "rows": 2,
+            "sha256": "234a317a5f982e4090677573787bac86f420c7ef07044449290a7cfd0fbe2578"
+        },
+        "chi_tiet_hoa_don": {
+            "rows": 4,
+            "sha256": "3e979c34d6c1b4320ba3ccb8fc8a632260f2914a81e734683b3dbe20184dd3db"
+        },
+        "the_lieu_trinh": {
+            "rows": 1,
+            "sha256": "1ec146b602f06cba3b4aa626581202641d0e7e9837eaa77d5d3a00241a6d8bf6"
+        },
+        "chi_tiet_the": {
+            "rows": 2,
+            "sha256": "37f697e93172616f8a6ef3b2b6b5995552c7595561bfd718f7f9ad683ce9abfd"
+        },
+        "lich_su_dung_the": {
+            "rows": 1,
+            "sha256": "528ee03a2c78707e67707ec42459ff286b1007bcd70f37fed93abdf8481f58c3"
+        },
+        "dieu_chinh_the": {
+            "rows": 1,
+            "sha256": "9a0d5371f1f40f8798e23e4523f7d4b4ed2069519492614069c925dd4e3ffc9c"
+        },
+        "thanh_toan": {
+            "rows": 2,
+            "sha256": "d142a272ba74c4cadad0e6c576fd43d780960d979c2e6d88aebfd9a7a3bb5103"
+        },
+        "dieu_chinh_hoa_don": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "bien_dong_kho": {
+            "rows": 7,
+            "sha256": "22b5bb2c2413b300ae2be17b2c37b929a7e7c1ca9460a8dff94cec2a26cc55bf"
+        },
+        "nhat_ky_hoat_dong": {
+            "rows": 59,
+            "sha256": "c9f6f7a5de9e493ffda1d4ac08e6fdcc1e434eda2f0e91726dffa528c5f6eb8c"
+        }
+    }
+}

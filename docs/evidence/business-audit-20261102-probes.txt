@@ -1,0 +1,6 @@
+FAIL test_audit_overdue_staff_cannot_start_another_shift: RuntimeException Expected a rejected operation. at TestCase.php:40
+FAIL test_audit_overdue_customer_cannot_start_with_another_employee: RuntimeException Expected a rejected operation. at TestCase.php:40
+FAIL test_audit_valid_long_card_reason_can_be_rejected: App\Support\HttpException Tổng lý do yêu cầu và quyết định tối đa 500 ký tự. at Domain.php:24
+FAIL test_audit_changing_hours_key_cannot_invalidate_running_appointment: RuntimeException Expected a rejected operation. at TestCase.php:40
+FAIL test_audit_public_package_hides_inactive_service_category: RuntimeException Private/unexpected text TEST-V1 status=200 at TestResponse.php:6
+0 passed, 5 failed, 2 assertions

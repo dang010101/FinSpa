@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-11-02T23:28:26.9034031+07:00",
+  "matchingTasks": 1,
+  "duplicateRegistrationBlocked": true,
+  "taskName": "FinSpa-PHPThuan-Expire",
+  "state": "Ready",
+  "action": {
+    "Execute": "D:\\Projects1\\Luan_Van_STU_PHPTHUAN\\storage\\tools\\php84\\php.exe",
+    "Arguments": "-c \"D:\\Projects1\\Luan_Van_STU_PHPTHUAN\\storage\\tools\\php84\\php.ini\" -f \"D:\\Projects1\\Luan_Van_STU_PHPTHUAN\\bin\\expire.php\"",
+    "WorkingDirectory": "D:\\Projects1\\Luan_Van_STU_PHPTHUAN"
+  },
+  "trigger": {
+    "StartBoundary": "2026-11-02T23:26:11+07:00",
+    "DaysInterval": 1,
+    "Enabled": true
+  },
+  "repetition": {
+    "Interval": "PT1M",
+    "Duration": "P1D",
+    "StopAtDurationEnd": false
+  },
+  "logonType": "Interactive",
+  "startWhenAvailable": true,
+  "multipleInstances": "IgnoreNew",
+  "lastRun": "2026-11-02T23:28:12.0000000+07:00",
+  "lastResult": 0,
+  "nextRun": "2026-11-02T23:29:11.0000000+07:00",
+  "manuallyStarted": false,
+  "rebootVerified": false,
+  "note": "Once trigger was replaced in-place after interruption; these two runs occurred automatically under Daily+PT1M/P1D, without demand-start.",
+  "firstRun": {
+    "at_utc": "2026-11-02T11:52:47+00:00",
+    "pid": 23928,
+    "status": "ok",
+    "processed": 1,
+    "php": "D:\\Projects1\\Luan_Van_STU_PHPTHUAN\\storage\\tools\\php84\\php.exe",
+    "ini": "D:\\Projects1\\Luan_Van_STU_PHPTHUAN\\storage\\tools\\php84\\php.ini",
+    "database": "finspa_phpthuan"
+  },
+  "runs": [
+    {
+      "at_utc": "2026-11-02T16:27:12+00:00",
+      "pid": 30552,
+      "status": "ok",
+      "processed": 0,
+      "php": "D:\\Projects1\\Luan_Van_STU_PHPTHUAN\\storage\\tools\\php84\\php.exe",
+      "ini": "D:\\Projects1\\Luan_Van_STU_PHPTHUAN\\storage\\tools\\php84\\php.ini",
+      "database": "finspa_phpthuan"
+    },
+    {
+      "at_utc": "2026-11-02T16:28:12+00:00",
+      "pid": 33112,
+      "status": "ok",
+      "processed": 0,
+      "php": "D:\\Projects1\\Luan_Van_STU_PHPTHUAN\\storage\\tools\\php84\\php.exe",
+      "ini": "D:\\Projects1\\Luan_Van_STU_PHPTHUAN\\storage\\tools\\php84\\php.ini",
+      "database": "finspa_phpthuan"
+    }
+  ],
+  "observed_interval_seconds": 60.0
+}

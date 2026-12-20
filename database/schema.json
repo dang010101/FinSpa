@@ -1,0 +1,2132 @@
+{
+  "nhan_vien": {
+    "ma_nhan_vien": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ho_ten": {
+      "type": "VARCHAR(100)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_dien_thoai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "email": {
+      "type": "VARCHAR(254)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ten_dang_nhap": {
+      "type": "VARCHAR(50)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "mat_khau": {
+      "type": "VARCHAR(255)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "vai_tro": {
+      "type": "VARCHAR(20)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "trang_thai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": "active",
+      "primary": false
+    },
+    "buoc_doi_mat_khau": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "khach_hang": {
+    "ma_khach_hang": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ho_ten": {
+      "type": "VARCHAR(100)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_dien_thoai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "email": {
+      "type": "VARCHAR(254)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ghi_chu": {
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "di_ung": {
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "tinh_trang_da": {
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "dang_hoat_dong": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "so_lan_dat_lich_gia": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "chan_online_den_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    }
+  },
+  "danh_muc_dich_vu": {
+    "ma_danh_muc_dich_vu": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ten": {
+      "type": "VARCHAR(100)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "dang_hoat_dong": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "dich_vu": {
+    "ma_dich_vu": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_danh_muc_dich_vu": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_hien_thi": {
+      "type": "VARCHAR(20)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ten": {
+      "type": "VARCHAR(150)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "mo_ta": {
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "gia_ban": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "thoi_luong_phut": {
+      "type": "SMALLINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "khoang_cach_ngay": {
+      "type": "SMALLINT UNSIGNED",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "hinh_anh": {
+      "type": "VARCHAR(255)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "dang_hoat_dong": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "gio_hoat_dong": {
+    "ma_gio_hoat_dong": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "khoa_ngay": {
+      "type": "VARCHAR(10)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ngay_ket_thuc": {
+      "type": "DATE",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "dong_cua": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "khung_gio": {
+      "type": "JSON",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ly_do": {
+      "type": "VARCHAR(255)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "ca_lam_viec": {
+    "ma_ca_lam_viec": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ten": {
+      "type": "VARCHAR(50)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "gio_bat_dau": {
+      "type": "TIME",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "gio_ket_thuc": {
+      "type": "TIME",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "dang_hoat_dong": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "lich_lam_viec": {
+    "ma_lich_lam_viec": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_nhan_vien": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_ca_lam_viec": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ngay_lam_viec": {
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "gio_bat_dau": {
+      "type": "TIME",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "gio_ket_thuc": {
+      "type": "TIME",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "trang_thai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": "working",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "khuyen_mai": {
+    "ma_khuyen_mai": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_ap_dung": {
+      "type": "VARCHAR(30)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ten": {
+      "type": "VARCHAR(150)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "phan_tram_giam": {
+      "type": "TINYINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "bat_dau_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ket_thuc_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "dang_ap_dung": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "don_toi_thieu": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "giam_toi_da": {
+      "type": "DECIMAL(15,0)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "pham_vi": {
+      "type": "VARCHAR(20)",
+      "nullable": false,
+      "default": "tat_ca",
+      "primary": false
+    },
+    "gioi_han_luot": {
+      "type": "INT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "so_luot_da_dung": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "hinh_anh": {
+      "type": "VARCHAR(255)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    }
+  },
+  "lich_hen": {
+    "ma_lich_hen": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_tra_cuu": {
+      "type": "CHAR(12)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_khach_hang": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_dich_vu": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_lich_lam_viec": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_tiep_nhan": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_phan_cong": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_khuyen_mai_de_xuat": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "nguon": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "trang_thai": {
+      "type": "VARCHAR(20)",
+      "nullable": false,
+      "default": "pending",
+      "primary": false
+    },
+    "cach_thanh_toan": {
+      "type": "VARCHAR(10)",
+      "nullable": false,
+      "default": "tien",
+      "primary": false
+    },
+    "bat_dau_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ket_thuc_giu_cho_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "thoi_luong_phut": {
+      "type": "SMALLINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "khoang_cach_ngay": {
+      "type": "SMALLINT UNSIGNED",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "den_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "bat_dau_thuc_te_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "hoan_thanh_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "cho_xac_nhan_den": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ghi_chu": {
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ly_do_ket_thuc": {
+      "type": "VARCHAR(500)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_xac_minh": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "xac_minh_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "phi_dung_dich_vu": {
+      "type": "DECIMAL(15,0)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_duyet_phi": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_nhom_dat": {
+      "type": "CHAR(36)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    }
+  },
+  "loai_the": {
+    "ma_loai_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_goi": {
+      "type": "VARCHAR(30)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ten": {
+      "type": "VARCHAR(150)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "hinh_thuc": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "phien_ban": {
+      "type": "SMALLINT UNSIGNED",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "gia_ban": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "thoi_han_thang": {
+      "type": "TINYINT UNSIGNED",
+      "nullable": false,
+      "default": "6",
+      "primary": false
+    },
+    "dang_ban": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "chi_tiet_loai_the": {
+    "ma_chi_tiet_loai_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_loai_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_dich_vu": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_buoi": {
+      "type": "SMALLINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "gia_le_tham_chieu": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "danh_muc_san_pham": {
+    "ma_danh_muc_san_pham": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ten": {
+      "type": "VARCHAR(100)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "dang_hoat_dong": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "san_pham": {
+    "ma_san_pham": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_danh_muc_san_pham": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_hien_thi": {
+      "type": "VARCHAR(30)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ten": {
+      "type": "VARCHAR(150)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "mo_ta": {
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "gia_ban": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "don_vi_tinh": {
+      "type": "VARCHAR(30)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ton_kho": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "hinh_anh": {
+      "type": "VARCHAR(255)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "dang_ban": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ton_toi_thieu": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": "5",
+      "primary": false
+    }
+  },
+  "hoa_don": {
+    "ma_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "so_hoa_don": {
+      "type": "VARCHAR(30)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_khach_hang": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_lap": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_khuyen_mai": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_hoa_don_goc": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "trang_thai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": "draft",
+      "primary": false
+    },
+    "tong_tien_hang": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "tong_tien_giam": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "tong_thanh_toan": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "thanh_toan_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ten_khuyen_mai_snapshot": {
+      "type": "VARCHAR(150)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_khuyen_mai_snapshot": {
+      "type": "VARCHAR(30)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_yeu_cau_huy": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ly_do_yeu_cau_huy": {
+      "type": "VARCHAR(500)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "yeu_cau_huy_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    }
+  },
+  "chi_tiet_hoa_don": {
+    "ma_chi_tiet_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "loai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_dich_vu": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_san_pham": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_loai_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_lich_hen": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ten_snapshot": {
+      "type": "VARCHAR(150)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_luong": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "don_gia": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "tien_hang": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "tien_giam": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "thanh_tien": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "don_vi_snapshot": {
+      "type": "VARCHAR(30)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    }
+  },
+  "the_lieu_trinh": {
+    "ma_the_lieu_trinh": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_the": {
+      "type": "VARCHAR(30)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_khach_hang": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_loai_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_chi_tiet_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ten_goi_snapshot": {
+      "type": "VARCHAR(150)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "hinh_thuc_snapshot": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "gia_ban_thuc_te": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "thanh_toan_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "het_han_ban_dau_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "het_han_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_lan_gia_han": {
+      "type": "TINYINT UNSIGNED",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "trang_thai_quan_tri": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": "active",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "chi_tiet_the": {
+    "ma_chi_tiet_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_the_lieu_trinh": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_dich_vu": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ten_dich_vu_snapshot": {
+      "type": "VARCHAR(150)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_luot_duoc_cap": {
+      "type": "SMALLINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_luot_con_lai": {
+      "type": "SMALLINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "lich_su_dung_the": {
+    "ma_su_dung_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_lich_hen": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_chi_tiet_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_ghi_nhan": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "trang_thai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "giu_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "tru_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "giai_phong_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ly_do": {
+      "type": "VARCHAR(500)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "dieu_chinh_the": {
+    "ma_dieu_chinh_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_the_lieu_trinh": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_su_dung_the": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_ghi_nhan": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_duyet": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "loai": {
+      "type": "VARCHAR(20)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "trang_thai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": "pending",
+      "primary": false
+    },
+    "ly_do": {
+      "type": "VARCHAR(1100)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "yeu_cau_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "duyet_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "het_han_truoc_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "het_han_sau_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "thanh_toan": {
+    "ma_thanh_toan": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_thu": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "phuong_thuc": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_tien": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "idempotency_key": {
+      "type": "CHAR(36)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "thu_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "dieu_chinh_hoa_don": {
+    "ma_dieu_chinh_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_xu_ly": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ly_do": {
+      "type": "VARCHAR(500)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_tien_hoan": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "phuong_thuc_hoan": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "idempotency_key": {
+      "type": "CHAR(36)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "hoan_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "bien_dong_kho": {
+    "ma_bien_dong_kho": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_san_pham": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_ghi_nhan": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_chi_tiet_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "loai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_luong_truoc": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "thay_doi": {
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_luong_sau": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "khoa_phat_sinh": {
+      "type": "VARCHAR(100)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ly_do": {
+      "type": "VARCHAR(500)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "nhat_ky_hoat_dong": {
+    "ma_nhat_ky": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_nhan_vien": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "hanh_dong": {
+      "type": "VARCHAR(80)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "doi_tuong": {
+      "type": "VARCHAR(50)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_doi_tuong": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "truoc": {
+      "type": "JSON",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "sau": {
+      "type": "JSON",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "request_id": {
+      "type": "CHAR(36)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "spa_mutex": {
+    "id": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    }
+  },
+  "gioi_han_yeu_cau": {
+    "khoa": {
+      "type": "CHAR(64)",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "lan_cuoi_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "cua_so_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "so_lan": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": "0",
+      "primary": false
+    },
+    "chan_den_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    }
+  },
+  "lich_su_lien_he": {
+    "ma_lien_he": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_lich_hen": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nhan_vien": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ket_qua": {
+      "type": "VARCHAR(30)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ghi_chu": {
+      "type": "VARCHAR(500)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "nha_cung_cap": {
+    "ma_nha_cung_cap": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ten": {
+      "type": "VARCHAR(150)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_dien_thoai": {
+      "type": "VARCHAR(25)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "dia_chi": {
+      "type": "VARCHAR(500)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "dang_hoat_dong": {
+      "type": "TINYINT(1)",
+      "nullable": false,
+      "default": "1",
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "phieu_nhap": {
+    "ma_phieu_nhap": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_nha_cung_cap": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_lap": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_xac_nhan": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "trang_thai": {
+      "type": "VARCHAR(20)",
+      "nullable": false,
+      "default": "draft",
+      "primary": false
+    },
+    "ghi_chu": {
+      "type": "VARCHAR(500)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "xac_nhan_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "chi_tiet_phieu_nhap": {
+    "ma_chi_tiet_phieu_nhap": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_phieu_nhap": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_san_pham": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_luong": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "gia_nhap": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "giao_dich_dieu_chinh": {
+    "ma_giao_dich_dieu_chinh": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_xu_ly": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "loai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_tien": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ly_do": {
+      "type": "VARCHAR(500)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "phuong_thuc": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "idempotency_key": {
+      "type": "CHAR(36)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "thuc_hien_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "cau_hinh_lien_he": {
+    "id": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "zalo_so": {
+      "type": "VARCHAR(30)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "facebook_url": {
+      "type": "VARCHAR(255)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_cap_nhat": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "yeu_cau_vietqr": {
+    "ma_yeu_cau_vietqr": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "ma_hoa_don": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_nv_tao": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "ma_tham_chieu": {
+      "type": "VARCHAR(40)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "so_tien": {
+      "type": "DECIMAL(15,0)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "invoice_revision": {
+      "type": "CHAR(64)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "idempotency_key": {
+      "type": "CHAR(36)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "trang_thai": {
+      "type": "VARCHAR(15)",
+      "nullable": false,
+      "default": "pending",
+      "primary": false
+    },
+    "sepay_tx_id": {
+      "type": "VARCHAR(64)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "sepay_reference_code": {
+      "type": "VARCHAR(100)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "so_tien_thuc_nhan": {
+      "type": "DECIMAL(15,0)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "noi_dung_nhan": {
+      "type": "VARCHAR(500)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "het_han_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "thanh_toan_at": {
+      "type": "DATETIME(6)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  },
+  "cau_hinh_sepay": {
+    "id": {
+      "type": "INT UNSIGNED",
+      "nullable": false,
+      "default": null,
+      "primary": true
+    },
+    "bank_code": {
+      "type": "VARCHAR(30)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "account_number": {
+      "type": "VARCHAR(40)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "account_name": {
+      "type": "VARCHAR(120)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "webhook_api_key": {
+      "type": "VARCHAR(255)",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "code_prefix": {
+      "type": "VARCHAR(12)",
+      "nullable": false,
+      "default": "FINSPA",
+      "primary": false
+    },
+    "expire_minutes": {
+      "type": "SMALLINT UNSIGNED",
+      "nullable": false,
+      "default": "15",
+      "primary": false
+    },
+    "ma_nv_cap_nhat": {
+      "type": "BIGINT UNSIGNED",
+      "nullable": true,
+      "default": null,
+      "primary": false
+    },
+    "created_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    },
+    "updated_at": {
+      "type": "DATETIME(6)",
+      "nullable": false,
+      "default": null,
+      "primary": false
+    }
+  }
+}

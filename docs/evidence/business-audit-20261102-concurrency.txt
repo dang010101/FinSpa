@@ -1,0 +1,41 @@
+{"case":"TC01 concurrent normalized customer","passed":true,"evidence":[{"ok":true,"result":1},{"ok":true,"result":1}]}
+{"case":"TC08 concurrent same slot","passed":true,"evidence":[{"ok":false,"type":"App\\Support\\HttpException","message":"Phân ca hoặc giờ hẹn không còn phù hợp.","status":409},{"ok":true,"result":null}]}
+{"case":"TC23 concurrent same payment key","passed":true,"evidence":[{"ok":true,"result":null},{"ok":true,"result":null}]}
+{"case":"TC15 concurrent last card benefit","passed":true,"evidence":[{"ok":false,"type":"App\\Support\\HttpException","message":"Dịch vụ không còn lượt khả dụng.","status":409},{"ok":true,"result":null}]}
+{"case":"TC22 concurrent extension requests","passed":true,"evidence":[{"ok":true,"result":1},{"ok":false,"type":"App\\Support\\HttpException","message":"Đã có yêu cầu cùng loại đang chờ.","status":409}]}
+{"case":"TC22 concurrent approval commits once","passed":true,"evidence":[{"ok":true,"result":null},{"ok":true,"result":null}]}
+{"case":"TC28 concurrent void","passed":true,"evidence":[{"ok":true,"result":null},{"ok":true,"result":null}]}
+{"case":"TC24 concurrent last stock","passed":true,"evidence":[{"ok":false,"type":"App\\Support\\HttpException","message":"Tồn kho không đủ hoặc số lượng vượt giới hạn.","status":409},{"ok":true,"result":null}]}
+{"case":"TC18 catalog edit vs checkout snapshot","passed":true,"evidence":[{"ok":false,"type":"App\\Support\\HttpException","message":"Danh mục hoặc giá đã đổi; cập nhật nháp và xác nhận lại.","status":409},{"ok":true,"result":2}]}
+{"case":"REG capability service waits for confirm","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Cần phân công lại các lịch bị ảnh hưởng trước.","status":409}]}}
+{"case":"REG capability employee waits for confirm","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Cần phân công lại các lịch bị ảnh hưởng trước.","status":409}]}}
+{"case":"REG capability disable waits for confirm","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Cần phân công lại các lịch bị ảnh hưởng trước.","status":409}]}}
+{"case":"REG capability service waits for start","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Cần phân công lại các lịch bị ảnh hưởng trước.","status":409}]}}
+{"case":"REG capability employee waits for start","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Cần phân công lại các lịch bị ảnh hưởng trước.","status":409}]}}
+{"case":"REG capability disable waits for start","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Cần phân công lại các lịch bị ảnh hưởng trước.","status":409}]}}
+{"case":"REG confirm waits for capability service","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":8},{"ok":false,"type":"App\\Support\\HttpException","message":"Phân ca hoặc giờ hẹn không còn phù hợp.","status":409}]}}
+{"case":"REG confirm waits for capability employee","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":9},{"ok":false,"type":"App\\Support\\HttpException","message":"Phân ca hoặc giờ hẹn không còn phù hợp.","status":409}]}}
+{"case":"REG confirm waits for capability disable","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":10},{"ok":false,"type":"App\\Support\\HttpException","message":"Phân ca hoặc giờ hẹn không còn phù hợp.","status":409}]}}
+{"case":"REG serialized capability edits reread current employee","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":11},{"ok":true,"result":11}]}}
+{"case":"REG revoke waits for switch to money","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":true,"result":null}]}}
+{"case":"REG revoke waits for actual card start","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Thẻ đang phục vụ không thể thu hồi.","status":409}]}}
+{"case":"AUDIT nhan-vien after confirmation","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Cần xử lý các lịch chưa phục vụ trước khi đổi nhân sự.","status":409}]}}
+{"case":"AUDIT nhan-vien before confirmation","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":29},{"ok":false,"type":"App\\Support\\HttpException","message":"Phân ca hoặc giờ hẹn không còn phù hợp.","status":409}]}}
+{"case":"AUDIT gio-hoat-dong after confirmation","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Cần phân công lại hoặc xử lý lịch bị ảnh hưởng trước khi đổi giờ hoạt động.","status":409}]}}
+{"case":"AUDIT gio-hoat-dong before confirmation","passed":true,"evidence":{"wait_observed":true,"results":[{"ok":true,"result":1},{"ok":false,"type":"App\\Support\\HttpException","message":"Phân ca hoặc giờ hẹn không còn phù hợp.","status":409}]}}
+{"case":"AUDIT capacity fifth place commits once across different staff","passed":true,"evidence":[{"ok":false,"type":"App\\Support\\HttpException","message":"Phân ca hoặc giờ hẹn không còn phù hợp.","status":409},{"ok":true,"result":null}]}
+{"case":"LEDGER expected conflict refunds","passed":true,"evidence":{"ok":false,"type":"App\\Support\\HttpException","message":"Số tiền hoàn vượt số tiền còn giữ của hóa đơn.","status":409}}
+{"case":"LEDGER expected conflict refunds","passed":true,"evidence":{"ok":true,"result":1}}
+{"case":"LEDGER refunds","passed":true,"evidence":[{"ok":false,"type":"App\\Support\\HttpException","message":"Số tiền hoàn vượt số tiền còn giữ của hóa đơn.","status":409},{"ok":true,"result":1}]}
+{"case":"LEDGER once refunds","passed":true,"evidence":[]}
+{"case":"LEDGER expected conflict same-key","passed":true,"evidence":{"ok":true,"result":2}}
+{"case":"LEDGER expected conflict same-key","passed":true,"evidence":{"ok":true,"result":2}}
+{"case":"LEDGER same-key","passed":true,"evidence":[{"ok":true,"result":2},{"ok":true,"result":2}]}
+{"case":"LEDGER once same-key","passed":true,"evidence":[]}
+{"case":"LEDGER expected conflict refund-void","passed":true,"evidence":{"ok":true,"result":3}}
+{"case":"LEDGER expected conflict refund-void","passed":true,"evidence":{"ok":true,"result":null}}
+{"case":"LEDGER refund-void","passed":true,"evidence":[{"ok":true,"result":3},{"ok":true,"result":null}]}
+{"case":"LEDGER once refund-void","passed":true,"evidence":[]}
+{"case":"MULTI concurrent submission creates exactly one complete group","passed":true,"evidence":[{"ok":false,"type":"App\\Support\\HttpException","message":"Vui lòng chờ đủ 60 giây giữa hai yêu cầu.","status":429},{"ok":true,"result":31}]}
+{"case":"MULTI concurrent cancellation commits whole group once","passed":true,"evidence":[{"ok":true,"result":null},{"ok":false,"type":"App\\Support\\HttpException","message":"Chỉ tự hủy khi tất cả dịch vụ còn chờ\/đã xác nhận và cách giờ hẹn ít nhất hai giờ.","status":409}]}
+All real MySQL concurrency checks passed.

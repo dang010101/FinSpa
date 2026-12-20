@@ -1,0 +1,7 @@
+Read-only browser smoke on application http://127.0.0.1:8086/goi-the: packages render; CB01-V1 consultation link opens /dat-lich?goi_the=1 with correct package.
+Multi-service dropdown opens and remains open after adding a service; 2 services show 600.000 VND, 105 treatment minutes, 155 minutes including buffers. No form submitted, no application transaction created.
+Console errors: []
+Screenshot: business-audit-fix-20261102-browser.png
+Inactive category/service/sale/empty cases are validated through test HTTP and checkout on isolated test DB, without changing app catalogue.
+
+Unavailable package /dat-lich?goi_the=999999 renders a normal warning with link /goi-the. Clicking the link returns to package list. Screenshot: business-audit-fix-20261102-package-unavailable.png.

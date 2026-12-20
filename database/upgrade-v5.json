@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "gio_hoat_dong": {
+      "ngay_ket_thuc": "`ngay_ket_thuc` date DEFAULT NULL AFTER `khoa_ngay`",
+      "ly_do": "`ly_do` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `khung_gio`"
+    }
+  },
+  "tables": {},
+  "foreign_keys": {},
+  "checks": {},
+  "indexes": {}
+}

@@ -1,0 +1,27 @@
+{
+    "scope": "application DB, read only, aggregate counts only",
+    "tables": 31,
+    "sample_rows": {
+        "lich_hen": 5,
+        "hoa_don": 3,
+        "thanh_toan": 2,
+        "giao_dich_dieu_chinh": 0,
+        "dieu_chinh_hoa_don": 0,
+        "the_lieu_trinh": 1,
+        "bien_dong_kho": 7
+    },
+    "checks": {
+        "invoice_line_totals_mismatch": 0,
+        "paid_invoice_missing_payment": 0,
+        "payment_original_total_mismatch": 0,
+        "negative_invoice_cash_balance": 0,
+        "stock_ledger_mismatch": 0,
+        "card_remaining_usage_mismatch": 0,
+        "card_held_exceeds_remaining": 0,
+        "group_multiple_customers": 0,
+        "employee_multiple_in_progress": 0,
+        "customer_multiple_in_progress": 0,
+        "pending_card_requests_too_long_to_decide": 0,
+        "future_active_after_2130": 0
+    }
+}

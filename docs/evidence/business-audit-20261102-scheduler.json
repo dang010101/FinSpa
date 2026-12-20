@@ -1,0 +1,6 @@
+{
+  "checkedAt": "2026-11-02T18:39:46.0404341+07:00",
+  "matchingTaskCount": 0,
+  "matchedTasks": [],
+  "evidence": "Get-ScheduledTask: task name FinSpa OR action arguments finspa/bin expire.php"
+}

@@ -1,0 +1,8 @@
+{
+  "columns": {},
+  "tables": {
+    "giao_dich_dieu_chinh": "CREATE TABLE `giao_dich_dieu_chinh` (\n  `ma_giao_dich_dieu_chinh` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `ma_hoa_don` bigint unsigned NOT NULL,\n  `ma_nv_xu_ly` bigint unsigned NOT NULL,\n  `loai` varchar(15) NOT NULL,\n  `so_tien` decimal(15,0) NOT NULL,\n  `noi_dung` varchar(500) NOT NULL,\n  `ly_do` varchar(500) NOT NULL,\n  `phuong_thuc` varchar(15) NOT NULL,\n  `ma_tham_chieu` varchar(100) DEFAULT NULL,\n  `idempotency_key` char(36) NOT NULL,\n  `thuc_hien_at` datetime(6) NOT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`ma_giao_dich_dieu_chinh`),\n  UNIQUE KEY `uq_adjustment_transaction_key` (`idempotency_key`),\n  KEY `idx_adjustment_invoice` (`ma_hoa_don`,`ma_giao_dich_dieu_chinh`),\n  KEY `idx_adjustment_time` (`thuc_hien_at`,`loai`),\n  CONSTRAINT `fk_adjustment_invoice` FOREIGN KEY (`ma_hoa_don`) REFERENCES `hoa_don` (`ma_hoa_don`) ON DELETE RESTRICT,\n  CONSTRAINT `fk_adjustment_actor` FOREIGN KEY (`ma_nv_xu_ly`) REFERENCES `nhan_vien` (`ma_nhan_vien`) ON DELETE RESTRICT,\n  CONSTRAINT `chk_adjustment_type` CHECK (`loai` IN ('thu_them','hoan_tien')),\n  CONSTRAINT `chk_adjustment_amount` CHECK (`so_tien` > 0),\n  CONSTRAINT `chk_adjustment_method` CHECK (`phuong_thuc` IN ('tien_mat','chuyen_khoan')),\n  CONSTRAINT `chk_adjustment_immutable` CHECK (`updated_at` = `created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+  },
+  "foreign_keys": {},
+  "checks": {}
+}

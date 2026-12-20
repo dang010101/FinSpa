@@ -1,0 +1,12 @@
+{
+  "columns": {},
+  "drop_columns": {
+    "thanh_toan": ["ma_tham_chieu"],
+    "dieu_chinh_hoa_don": ["ma_tham_chieu"],
+    "giao_dich_dieu_chinh": ["noi_dung", "ma_tham_chieu"]
+  },
+  "tables": {},
+  "foreign_keys": {},
+  "checks": {},
+  "indexes": {}
+}
