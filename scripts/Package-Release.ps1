@@ -21,7 +21,7 @@ try{
             $count++
         }
     }
-    foreach($file in @('bootstrap.php','README.md','AGENTS.md','CHUYEN_DOI_PHP_THUAN.md','THIRD_PARTY_NOTICES.md','.gitignore','package.json','package-lock.json','vite.config.js','storage/.gitkeep')){
+    foreach($file in @('bootstrap.php','README.md','AGENTS.md','THIRD_PARTY_NOTICES.md','.gitignore','package.json','package-lock.json','vite.config.js','storage/.gitkeep')){
         $path=Join-Path $project $file
         if(Test-Path -LiteralPath $path){[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,$path,$file,[IO.Compression.CompressionLevel]::Optimal)|Out-Null;$count++}
     }

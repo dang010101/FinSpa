@@ -79,7 +79,7 @@ final class RoleMatrix
         self::COUNTER_BOOKING => self::DESK,
         self::ASSIGN_TECHNICIAN => self::DESK,
         self::START_SERVICE => ['quan_ly', 'ky_thuat'],
-        self::COMPLETE_SERVICE => ['quan_ly', 'ky_thuat'],
+        self::COMPLETE_SERVICE => self::ALL,
         self::MARK_NO_SHOW => self::DESK,
         self::VIEW_CARDS => self::ALL,
         self::REQUEST_CARD_ADJUSTMENT => self::DESK,

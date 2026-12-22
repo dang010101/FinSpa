@@ -11,11 +11,11 @@
         $isTechnician = $user->isKyThuat();
         $isOnline = $a->nguon === 'online';
         $canReception = $policy->allows($user, 'booking.reception');
-        $canServe = $policy->allows($user, 'booking.serve');
+        $canCompleteAction = $policy->allows($user, 'booking.complete');
         $canConfirmOnline = \App\Support\RoleMatrix::allows($user, \App\Support\RoleMatrix::CONFIRM_ONLINE_BOOKING);
         $currentShift = $shifts->firstWhere('ma_lich_lam_viec', $a->ma_lich_lam_viec);
         $shiftTechnicianId = $currentShift?->ma_nhan_vien;
-        $canServeThis = $canServe && ($isManager || ($isTechnician && $shiftTechnicianId && (int) $shiftTechnicianId === (int) $user->ma_nhan_vien));
+        $canServeThis = $canCompleteAction && ($canReception || ($isTechnician && $shiftTechnicianId && (int) $shiftTechnicianId === (int) $user->ma_nhan_vien));
         $canConfirm = $canReception && in_array($a->trang_thai, ['pending', 'confirmed'], true) && (! $isOnline || $canConfirmOnline);
         $canEdit = $canReception && \App\Services\Spa\BookingService::editable($a);
         $currentHeldId = $usage && $usage->trang_thai === 'held' ? $usage->ma_chi_tiet_the : null;
@@ -51,7 +51,7 @@
             $a->trang_thai === 'confirmed' && $noShowEligible => 'Khách chưa check-in và đã quá 15 phút so với giờ hẹn. Kiểm tra thực tế và đánh dấu không đến nếu phù hợp.',
             $a->trang_thai === 'confirmed' && ! $a->den_at && $canCheckIn => 'Check-in tại danh sách lịch hẹn khi khách đến để phục vụ và hoàn thành dịch vụ.',
             $a->trang_thai === 'confirmed' && ! $a->den_at => 'Lịch đã xác nhận nhưng chưa check-in. Chưa thể hoàn thành dịch vụ.',
-            $a->trang_thai === 'confirmed' && ! $canComplete => 'Đã check-in khách đến. Kỹ thuật viên phụ trách hoặc quản lý sẽ hoàn thành dịch vụ khi kết thúc.',
+            $a->trang_thai === 'confirmed' && ! $canComplete => 'Đã check-in khách đến. Kỹ thuật viên phụ trách, lễ tân hoặc quản lý sẽ hoàn thành dịch vụ khi kết thúc.',
             $a->trang_thai === 'confirmed' => 'Đã check-in khách đến. Hoàn thành dịch vụ khi kết thúc.',
             $a->trang_thai === 'in_progress' && $overdue => 'Lịch đã vượt mốc giữ chỗ. Kiểm tra thực tế và hoàn thành dịch vụ khi kết thúc.',
             $a->trang_thai === 'in_progress' => 'Đang phục vụ. Hoàn thành dịch vụ khi kết thúc.',

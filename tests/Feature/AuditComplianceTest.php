@@ -497,4 +497,32 @@ class AuditComplianceTest extends TestCase
         $this->assertSame(Domain::stamp(Domain::local('2026-08-31 09:40')), $completed->hoan_thanh_at);
         $this->assertSame(9, (int) Domain::row('chi_tiet_the', 'ma_chi_tiet_the', $detail)->so_luot_con_lai);
     }
+
+    public function test_reception_can_complete_checked_in_booking_while_other_technician_cannot(): void
+    {
+        $reception = $this->employee('le_tan', '0900000003', 'reception');
+        $otherTech = $this->employee('ky_thuat', '0900000004', 'other_tech');
+        $id = $this->booking('09:00');
+
+        $this->actingAs($reception);
+        Time::setTestNow(Domain::local('2026-08-31 08:55'));
+        $this->post('/admin/lich-hen/'.$id.'/check-in')->assertRedirect('/admin/lich-hen/'.$id);
+
+        $this->get('/admin/lich-hen/'.$id)->assertOk()
+            ->assertSee('Hoàn thành dịch vụ');
+
+        // Unassigned technician is still forbidden from completing someone else's shift.
+        $this->actingAs($otherTech);
+        $this->postJson('/admin/lich-hen/'.$id.'/hoan-thanh')->assertForbidden();
+
+        // Receptionist completes the checked-in service.
+        $this->actingAs($reception);
+        Time::setTestNow(Domain::local('2026-08-31 09:40'));
+        $this->post('/admin/lich-hen/'.$id.'/hoan-thanh')->assertRedirect('/admin/lich-hen/'.$id);
+
+        $completed = Domain::row('lich_hen', 'ma_lich_hen', $id);
+        $this->assertSame('completed', $completed->trang_thai);
+        $this->assertSame(Domain::stamp(Domain::local('2026-08-31 09:00')), $completed->bat_dau_thuc_te_at);
+        $this->assertSame(Domain::stamp(Domain::local('2026-08-31 09:40')), $completed->hoan_thanh_at);
+    }
 }

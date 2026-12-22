@@ -72,7 +72,7 @@
         <div class="container"><div class="row g-4 py-5">
             <div class="col-md-6"><a class="footer-brand" href="<?= e(route('home')) ?>"><?php component('brand-logo', ['tagline'=>false]); ?></a><p class="mt-3 footer-description">Một khoảng lặng cho làn da và tinh thần.<br>Chăm sóc da, massage và gội đầu thư giãn.</p></div>
             <div class="col-6 col-md-3"><h2 class="footer-heading">Khám phá</h2><nav class="footer-links" aria-label="Liên kết cuối trang"><a href="<?= e(route('services.index')) ?>">Dịch vụ chăm sóc</a><a href="<?= e(route('packages.index')) ?>">Gói thẻ liệu trình</a><a href="<?= e(route('products.index')) ?>">Mỹ phẩm</a></nav></div>
-            <div class="col-6 col-md-3"><h2 class="footer-heading">Hẹn gặp tại FinSpa</h2><p class="small">Đặt lịch trước và đến sớm 5–10 phút để chuẩn bị cho buổi chăm sóc.</p><a class="footer-book" href="<?= e(route('public.booking')) ?>">Chọn giờ hẹn <?php component('spa-icon', ['name'=>'arrow']); ?></a></div>
+            <div class="col-6 col-md-3"><h2 class="footer-heading">Hẹn gặp tại FinSpa</h2><p class="small footer-links mb-3"><a href="https://maps.app.goo.gl/ov1Eus4qi1VHJMmE6" target="_blank" rel="noopener noreferrer">Địa chỉ: 180 Cao Lỗ, phường Chánh Hưng, Hồ Chí Minh</a></p><a class="footer-book" href="<?= e(route('public.booking')) ?>">Chọn giờ hẹn <?php component('spa-icon', ['name'=>'arrow']); ?></a></div>
         </div><div class="footer-bottom"><span>© <?= e(now('Asia/Ho_Chi_Minh')->year) ?> FinSpa · Chăm sóc an nhiên</span><a href="<?= e(route('login')) ?>">Dành cho nhân viên</a></div></div>
     </footer>
     <?php component('social-fab', []); ?>

@@ -10,6 +10,7 @@ final class OperationsPolicy
             'booking.read','customer.read','card.read'=>$all,
             'booking.reception','card.request','customer.write','money','report'=>$desk,
             'booking.serve'=>['quan_ly','ky_thuat'],
+            'booking.complete'=>$all,
             'catalog.write','manager'=>['quan_ly'],
             'catalog.read'=>match($resource){'nhan-vien'=>['quan_ly'],'dich-vu'=>$all,default=>$desk},
             default=>[],

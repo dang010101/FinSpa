@@ -141,6 +141,58 @@ final class OperationsController
         if($r->filled('q')){$q=mb_substr($r->string('q'),0,100);$qId=ltrim($q,'#');$where[]='(a.ma_lich_hen LIKE ? OR c.ho_ten LIKE ? OR c.so_dien_thoai LIKE ? OR a.ma_tra_cuu LIKE ?)';array_push($params,'%'.($qId!==''?$qId:$q).'%','%'.$q.'%','%'.$q.'%','%'.$q.'%');}
         $rows=Paginator::query('SELECT a.*,c.ho_ten,c.so_dien_thoai,d.ten AS ten_dich_vu,n.ho_ten AS ten_ky_thuat FROM lich_hen a JOIN khach_hang c ON c.ma_khach_hang=a.ma_khach_hang JOIN dich_vu d ON d.ma_dich_vu=a.ma_dich_vu LEFT JOIN lich_lam_viec s ON s.ma_lich_lam_viec=a.ma_lich_lam_viec LEFT JOIN nhan_vien n ON n.ma_nhan_vien=s.ma_nhan_vien WHERE '.implode(' AND ',$where).' ORDER BY a.bat_dau_at DESC',$params);return Response::view('operations.bookings',['rows'=>$rows,'checkInNow'=>$now]);
     }
+    
+    //     public function bookingsApi(Request $r): Response
+    // {
+    //     $this->permit($r, 'booking.read');
+
+    //     $where = ['1=1'];
+    //     $params = [];
+
+    //     if ($r->user()->vai_tro === 'ky_thuat') {
+    //         $where[] = 's.ma_nhan_vien = ?';
+    //         $params[] = $r->user()->ma_nhan_vien;
+    //     }
+    //     if ($r->filled('trang_thai')) {
+    //         $where[] = 'a.trang_thai = ?';
+    //         $params[] = $r->string('trang_thai');
+    //     }
+    //     if ($r->filled('ngay')) {
+    //         $d = $r->validate(['ngay' => 'date_format:Y-m-d']);
+    //         $from = Domain::local($d['ngay'] . ' 00:00');
+    //         $where[] = 'a.bat_dau_at >= ? AND a.bat_dau_at < ?';
+    //         $params[] = Domain::stamp($from);
+    //         $params[] = Domain::stamp($from->addDay());
+    //     }
+    //     if ($r->filled('q')) {
+    //         $q = mb_substr($r->string('q'), 0, 100);
+    //         $qId = ltrim($q, '#');
+    //         $where[] = '(a.ma_lich_hen LIKE ? OR c.ho_ten LIKE ? OR c.so_dien_thoai LIKE ? OR a.ma_tra_cuu LIKE ?)';
+    //         array_push(
+    //             $params,
+    //             '%' . ($qId !== '' ? $qId : $q) . '%',
+    //             '%' . $q . '%',
+    //             '%' . $q . '%',
+    //             '%' . $q . '%'
+    //         );
+    //     }
+
+    //     $rows = DB::all(
+    //         'SELECT a.ma_lich_hen, a.bat_dau_at, a.trang_thai, a.ma_tra_cuu, c.ho_ten, c.so_dien_thoai, d.ten AS ten_dich_vu, n.ho_ten AS ten_ky_thuat
+    //          FROM lich_hen a
+    //          JOIN khach_hang c ON c.ma_khach_hang = a.ma_khach_hang
+    //          JOIN dich_vu d ON d.ma_dich_vu = a.ma_dich_vu
+    //          LEFT JOIN lich_lam_viec s ON s.ma_lich_lam_viec = a.ma_lich_lam_viec
+    //          LEFT JOIN nhan_vien n ON n.ma_nhan_vien = s.ma_nhan_vien
+    //          WHERE ' . implode(' AND ', $where) . '
+    //          ORDER BY a.bat_dau_at DESC
+    //          LIMIT 50',
+    //         $params
+    //     );
+
+    //     return Response::json($rows);
+    // }
+    
     private function shifts(?int $current=null): array { return DB::all("SELECT s.*,n.ho_ten FROM lich_lam_viec s JOIN nhan_vien n ON n.ma_nhan_vien=s.ma_nhan_vien WHERE s.trang_thai='working' AND (s.ngay_lam_viec>=? OR s.ma_lich_lam_viec=?) ORDER BY s.ngay_lam_viec LIMIT 500",[Time::now('Asia/Ho_Chi_Minh')->toDateString(),$current]); }
     public function bookingForm(Request $r): Response { $this->permit($r,'booking.reception');return Response::view('operations.booking-form',['shifts'=>$this->shifts(),'customers'=>DB::all('SELECT * FROM khach_hang WHERE dang_hoat_dong=1 ORDER BY so_dien_thoai,ho_ten')]+$this->lookups($r)); }
     public function booking(Request $r,int $id): Response
@@ -190,7 +242,7 @@ final class OperationsController
     }
     public function bookingAction(Request $r,int $id,string $action): Response
     {
-        $this->permit($r,in_array($action,['bat-dau','hoan-thanh'])?'booking.serve':'booking.reception');$d=$this->data($r);$service=Services::booking();if($action==='lien-he'){$v=$r->validate(['ket_qua'=>'required|in:khach_xac_nhan,khong_nghe_may,khach_phu_nhan,so_sai','ghi_chu'=>'nullable|string|max:500']);$service->contact($id,$v['ket_qua'],$v['ghi_chu']??null,$r->user());}elseif($action==='duyet-phi'){$this->permit($r,'manager');$v=$r->validate(['so_tien'=>'required|integer|min:0|max:999999999999999','ly_do'=>'required|string|min:10|max:500']);$service->approveStoppedFee($id,$v['so_tien'],$v['ly_do'],$r->user());}elseif(in_array($action,['xac-nhan','doi-lich'])){$r->validate(['ma_lich_lam_viec'=>'required|integer|min:1']);$service->confirm($id,$d['ma_lich_lam_viec'],$d['ma_chi_tiet_the']??null,$r->user(),$d['bat_dau_at']??null);}else $service->transition($id,$action,$r->user(),$d['ly_do']??null);if($action==='check-in'){return $this->result($r,'Đã check-in khách đến.',$this->safeBookingReturnUrl($d['return_to']??null,$id),['ma_lich_hen'=>$id,'check_in'=>['label'=>'Đã check-in','badge'=>'text-bg-success']]);}return $this->result($r,'Đã cập nhật lịch hẹn.','/admin/lich-hen/'.$id);
+        $this->permit($r,match($action){'bat-dau'=>'booking.serve','hoan-thanh'=>'booking.complete',default=>'booking.reception'});$d=$this->data($r);$service=Services::booking();if($action==='lien-he'){$v=$r->validate(['ket_qua'=>'required|in:khach_xac_nhan,khong_nghe_may,khach_phu_nhan,so_sai','ghi_chu'=>'nullable|string|max:500']);$service->contact($id,$v['ket_qua'],$v['ghi_chu']??null,$r->user());}elseif($action==='duyet-phi'){$this->permit($r,'manager');$v=$r->validate(['so_tien'=>'required|integer|min:0|max:999999999999999','ly_do'=>'required|string|min:10|max:500']);$service->approveStoppedFee($id,$v['so_tien'],$v['ly_do'],$r->user());}elseif(in_array($action,['xac-nhan','doi-lich'])){$r->validate(['ma_lich_lam_viec'=>'required|integer|min:1']);$service->confirm($id,$d['ma_lich_lam_viec'],$d['ma_chi_tiet_the']??null,$r->user(),$d['bat_dau_at']??null);}else $service->transition($id,$action,$r->user(),$d['ly_do']??null);if($action==='check-in'){return $this->result($r,'Đã check-in khách đến.',$this->safeBookingReturnUrl($d['return_to']??null,$id),['ma_lich_hen'=>$id,'check_in'=>['label'=>'Đã check-in','badge'=>'text-bg-success']]);}return $this->result($r,'Đã cập nhật lịch hẹn.','/admin/lich-hen/'.$id);
     }
     public function invoices(Request $r): Response
     {

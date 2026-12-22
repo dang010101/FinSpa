@@ -311,10 +311,17 @@ class BookingService
             $a = $this->locked($id);
             $now = Domain::now();
             $manager = $actor?->vai_tro === 'quan_ly';
-            if (in_array($action, ['bat-dau', 'hoan-thanh'])) {
+            if ($action === 'bat-dau') {
                 Domain::role($actor, ['quan_ly', 'ky_thuat']);
                 $shift = Domain::row('lich_lam_viec', 'ma_lich_lam_viec', (int) $a->ma_lich_lam_viec);
                 Domain::require($manager || $shift->ma_nhan_vien == $actor->ma_nhan_vien, 'Chỉ được phục vụ lịch của mình.', 403);
+            } elseif ($action === 'hoan-thanh') {
+                Domain::role($actor, RoleMatrix::ALL);
+                $isDesk = in_array($actor->vai_tro, RoleMatrix::DESK, true);
+                if (! $isDesk) {
+                    $shift = Domain::row('lich_lam_viec', 'ma_lich_lam_viec', (int) $a->ma_lich_lam_viec);
+                    Domain::require($shift->ma_nhan_vien == $actor->ma_nhan_vien, 'Chỉ được phục vụ lịch của mình.', 403);
+                }
             } else {
                 Domain::role($actor, RoleMatrix::DESK);
             }

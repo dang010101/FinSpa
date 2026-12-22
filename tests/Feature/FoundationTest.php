@@ -52,7 +52,7 @@ class FoundationTest extends TestCase
     }
     public function test_tc03_backend_matrix_matches_three_roles_and_legacy_accountant(): void
     {
-        $u=$this->user();foreach(['quan_ly','le_tan','ky_thuat','ke_toan']as $role){$u->vai_tro=$role;$desk=in_array($role,['quan_ly','le_tan','ke_toan'],true);$this->assertSame($desk,RoleMatrix::allows($u,RoleMatrix::CONFIRM_ONLINE_BOOKING));$this->assertSame($desk,RoleMatrix::allows($u,RoleMatrix::PAY_INVOICE));$this->assertSame($desk,RoleMatrix::allows($u,RoleMatrix::REQUEST_CARD_ADJUSTMENT));$this->assertSame($role==='quan_ly',RoleMatrix::allows($u,RoleMatrix::DECIDE_CARD_ADJUSTMENT));$this->assertSame(in_array($role,['quan_ly','ky_thuat'],true),RoleMatrix::allows($u,RoleMatrix::START_SERVICE));}
+        $u=$this->user();foreach(['quan_ly','le_tan','ky_thuat','ke_toan']as $role){$u->vai_tro=$role;$desk=in_array($role,['quan_ly','le_tan','ke_toan'],true);$this->assertSame($desk,RoleMatrix::allows($u,RoleMatrix::CONFIRM_ONLINE_BOOKING));$this->assertSame($desk,RoleMatrix::allows($u,RoleMatrix::PAY_INVOICE));$this->assertSame($desk,RoleMatrix::allows($u,RoleMatrix::REQUEST_CARD_ADJUSTMENT));$this->assertSame($role==='quan_ly',RoleMatrix::allows($u,RoleMatrix::DECIDE_CARD_ADJUSTMENT));$this->assertSame(in_array($role,['quan_ly','ky_thuat'],true),RoleMatrix::allows($u,RoleMatrix::START_SERVICE));$this->assertTrue(RoleMatrix::allows($u,RoleMatrix::COMPLETE_SERVICE));}
         $this->assertSame(['quan_ly','le_tan','ky_thuat'],array_keys(RoleMatrix::LABELS));
     }
     public function test_regression_nested_transaction_rolls_back_without_early_commit(): void
